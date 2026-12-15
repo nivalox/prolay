@@ -46,3 +46,33 @@ Point any other Scramjet or Ultraviolet frontend at
 - If the Scramjet dist folder is not found at startup, check
   `node_modules/@mercuryworkshop/scramjet/` for where scramjet.all.js lives and
   update `resolveScramjetPath` in server.js.
+
+## Host it yourself with cloudflared (Termux or any Linux box)
+
+This avoids PaaS hosts that suspend proxy workloads. Cloudflare Tunnel exposes
+your local prolay server over HTTPS and WebSockets, so no port forwarding is needed.
+
+Quick tunnel (random URL, no Cloudflare account needed):
+
+    pkg install nodejs cloudflared     # Termux
+    sh scripts/termux.sh
+
+The script starts prolay, picks a random `WISP_PATH`, and runs
+`cloudflared tunnel --url http://localhost:8080`. Open the
+`https://<random>.trycloudflare.com` URL it prints. The URL changes each run.
+
+Stable URL (needs a free Cloudflare account and a domain on Cloudflare):
+
+    cloudflared tunnel login
+    cloudflared tunnel create prolay
+    cloudflared tunnel route dns prolay prolay.yourdomain.com
+    cloudflared tunnel run --url http://localhost:8080 prolay
+
+Run `node server.js` (with your `WISP_PATH` set) in another session first.
+
+Notes:
+
+- Keep the device awake and online. In Termux, `termux-wake-lock` helps, and
+  Android battery optimization should be off for Termux.
+- Cloudflare's terms apply to traffic through the tunnel, so keep the relay private
+  and low traffic.

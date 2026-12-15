@@ -23,6 +23,7 @@ It is meant to be deployed as one Render Web Service.
     public/style.css       Styles
     public/404.html        Not found page
     public/uv/uv.config.js UV config (shared by page and service worker)
+    scripts/termux.sh      Starts prolay plus a cloudflared quick tunnel (Termux or Linux)
 
 ## How it fits together
 
@@ -48,6 +49,7 @@ It is meant to be deployed as one Render Web Service.
 - Do not hardcode the port. Use `process.env.PORT` and bind `0.0.0.0` (Render needs this).
 - Do not hardcode the Wisp path in client code. Read it from `/config.json`.
 - Keep `/healthz` working, since `render.yaml` uses it as the health check.
+- Keep `scripts/termux.sh` POSIX `sh` compatible and executable. It must work on Termux.
 - Prefer small, dependency-light changes. The server should stay one file.
 
 ## Dependency notes
