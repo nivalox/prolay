@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: prolay
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: WISP_PATH
+        value: /wisp/

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>prolay</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <form id="form" autocomplete="off">
+    <input id="address" type="text" placeholder="Search or enter a URL" autocapitalize="off" autocorrect="off" spellcheck="false" required>
+    <select id="engine" title="Proxy engine">
+      <option value="scramjet">Scramjet</option>
+      <option value="uv">Ultraviolet</option>
+    </select>
+    <button type="submit">Go</button>
+    <button type="button" id="settings-btn" title="Settings">&#9881;</button>
+  </form>
+
+  <dialog id="settings">
+    <label>Transport
+      <select id="transport">
+        <option value="/libcurl/index.mjs">libcurl</option>
+        <option value="/epoxy/index.mjs">epoxy</option>
+      </select>
+    </label>
+    <label>Wisp URL
+      <input id="wisp" type="text" spellcheck="false">
+    </label>
+    <div class="row">
+      <button type="button" id="settings-save">Save</button>
+      <button type="button" id="settings-close">Close</button>
+    </div>
+  </dialog>
+
+  <div id="status">Starting...</div>
+  <iframe id="frame" title="Proxied page"></iframe>
+
+  <script src="/baremux/index.js"></script>
+  <script src="/uv/uv.bundle.js"></script>
+  <script src="/uv/uv.config.js"></script>
+  <script src="/scram/scramjet.all.js"></script>
+  <script src="/main.js"></script>
+</body>
+</html>
