@@ -50,6 +50,8 @@ It is meant to be deployed as one Render Web Service.
 - Do not hardcode the Wisp path in client code. Read it from `/config.json`.
 - Keep `/healthz` working, since `render.yaml` uses it as the health check.
 - Keep `scripts/termux.sh` POSIX `sh` compatible and executable. It must work on Termux.
+- The startup banner must keep showing the tunnel URL, URL id, Wisp id, and Wisp URL.
+  `server.js` must keep logging Wisp open, close, and reject events with a timestamp.
 - Prefer small, dependency-light changes. The server should stay one file.
 
 ## Dependency notes

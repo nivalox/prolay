@@ -57,9 +57,13 @@ Quick tunnel (random URL, no Cloudflare account needed):
     pkg install nodejs cloudflared     # Termux
     sh scripts/termux.sh
 
-The script starts prolay, picks a random `WISP_PATH`, and runs
-`cloudflared tunnel --url http://localhost:8080`. Open the
-`https://<random>.trycloudflare.com` URL it prints. The URL changes each run.
+The script starts prolay, picks a random Wisp id, and runs
+`cloudflared tunnel --url http://localhost:8080`. It then prints a banner with the
+tunnel URL, the URL id, the Wisp id, and the full `wss://` Wisp URL, and keeps
+showing live Wisp connection logs. The URL changes each run.
+
+Set `WISP_LOG` to `debug`, `info`, `warn`, `error`, or `none` to change how much
+the Wisp library logs (default `info`).
 
 Stable URL (needs a free Cloudflare account and a domain on Cloudflare):
 

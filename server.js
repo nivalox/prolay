@@ -2,7 +2,7 @@ import express from "express";
 import http from "node:http";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { server as wisp } from "@mercuryworkshop/wisp-js/server";
+import { server as wisp, logging } from "@mercuryworkshop/wisp-js/server";
 import { uvPath } from "@titaniumnetwork-dev/ultraviolet";
 import { baremuxPath } from "@mercuryworkshop/bare-mux/node";
 import { epoxyPath } from "@mercuryworkshop/epoxy-transport";
@@ -28,6 +28,24 @@ const scramjetPath = await resolveScramjetPath();
 let wispPath = process.env.WISP_PATH || "/wisp/";
 if (!wispPath.startsWith("/")) wispPath = "/" + wispPath;
 if (!wispPath.endsWith("/")) wispPath += "/";
+
+// Wisp log level: debug, info, warn, error, none. Default is info.
+const wispLogLevel = (process.env.WISP_LOG || "info").toUpperCase();
+try {
+  if (logging && logging[wispLogLevel] !== undefined && typeof logging.set_level === "function") {
+    logging.set_level(logging[wispLogLevel]);
+  }
+} catch {}
+
+// The Wisp id is the last segment of the relay path.
+const wispId = wispPath.split("/").filter(Boolean).pop() || "";
+
+function stamp() {
+  return new Date().toISOString().slice(11, 19);
+}
+
+let wispActive = 0;
+let wispTotal = 0;
 
 const app = express();
 app.disable("x-powered-by");
@@ -55,9 +73,18 @@ const server = http.createServer(app);
 
 server.on("upgrade", (req, socket, head) => {
   const url = req.url || "";
+  const ip = req.headers["cf-connecting-ip"] || req.socket.remoteAddress || "unknown";
   if (url.startsWith(wispPath)) {
+    wispActive++;
+    wispTotal++;
+    console.log(`[${stamp()}] [wisp] open   ip=${ip} active=${wispActive} total=${wispTotal}`);
+    socket.on("close", () => {
+      wispActive--;
+      console.log(`[${stamp()}] [wisp] close  ip=${ip} active=${wispActive}`);
+    });
     wisp.routeRequest(req, socket, head);
   } else {
+    console.log(`[${stamp()}] [wisp] reject ip=${ip} path=${url.slice(0, 24)}`);
     socket.destroy();
   }
 });
@@ -65,7 +92,9 @@ server.on("upgrade", (req, socket, head) => {
 const port = Number(process.env.PORT) || 8080;
 server.listen(port, "0.0.0.0", () => {
   console.log(`Listening on port ${port}`);
-  console.log(`Wisp relay path: ${wispPath}`);
+  console.log(`Wisp id:   ${wispId}`);
+  console.log(`Wisp path: ${wispPath}`);
+  console.log(`Wisp log:  ${wispLogLevel.toLowerCase()}`);
 });
 
 function shutdown() {
