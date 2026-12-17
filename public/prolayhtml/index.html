@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>prolayhtml</title>
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    main { width: 100%; max-width: 36rem; margin: auto; padding: 1.5rem 1rem; align-self: center; }
+    body { overflow-y: auto; }
+    ul { list-style: none; padding: 0; }
+    li a { display: block; padding: .9rem 1rem; margin-bottom: .5rem; background: #1b1b1b; border: 1px solid #333; border-left: 6px solid #4c8bf5; color: inherit; text-decoration: none; overflow-wrap: anywhere; }
+    #drop { display: block; padding: 1.5rem; text-align: center; border: 2px dashed #444; cursor: pointer; }
+    #drop:focus-within, #drop.over { border-color: #4c8bf5; }
+    #pick { position: absolute; opacity: 0; width: 1px; }
+    #viewer { position: fixed; inset: 0; display: flex; flex-direction: column; background: #121212; }
+    #viewer[hidden] { display: none; }
+    #viewer header { display: flex; gap: 1rem; align-items: center; padding: .5rem; }
+    #name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  </style>
+</head>
+<body>
+  <main>
+    <p><a class="button" href="/">Back to proxy</a></p>
+    <h1>prolayhtml</h1>
+    <label id="drop">Choose or drop an HTML file to run it
+      <input id="pick" type="file" accept=".html,.htm,text/html">
+    </label>
+    <h2>Saved pages</h2>
+    <ul id="list"><li>Loading...</li></ul>
+  </main>
+  <div id="viewer" hidden>
+    <header><span id="name"></span><button type="button" id="close">Close</button></header>
+    <iframe id="frame" title="Running file" sandbox="allow-scripts allow-forms allow-modals allow-popups allow-pointer-lock" allow="fullscreen"></iframe>
+  </div>
+  <script src="/prolayhtml/prolayhtml.js"></script>
+</body>
+</html>

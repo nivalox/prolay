@@ -23,6 +23,7 @@ It is meant to be deployed as one Render Web Service.
     public/style.css       Styles
     public/404.html        Not found page
     public/uv/uv.config.js UV config (shared by page and service worker)
+    public/prolayhtml/     prolayhtml page, saved files live in pages/
     scripts/termux.sh      Starts prolay plus a cloudflared quick tunnel (Termux or Linux)
 
 ## How it fits together
@@ -74,7 +75,7 @@ It is meant to be deployed as one Render Web Service.
 ## Running and checking
 
     npm install
-    npm start                   # http://localhost:8080
+    npm start                   # http://localhost:8383
     node --check server.js      # quick syntax check
     node --check public/main.js
     node --check public/sw.js

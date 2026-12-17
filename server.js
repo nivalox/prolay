@@ -1,4 +1,5 @@
 import express from "express";
+import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -59,6 +60,23 @@ app.use("/epoxy/", express.static(epoxyPath));
 app.use("/libcurl/", express.static(libcurlPath));
 app.use(express.static(publicDir));
 
+// HTML files saved in public/prolayhtml/pages, listed for the prolayhtml page.
+const pagesDir = path.join(publicDir, "prolayhtml", "pages");
+
+app.get("/prolayhtml/list.json", (req, res) => {
+  let entries = [];
+  try {
+    entries = fs.readdirSync(pagesDir, { withFileTypes: true });
+  } catch {}
+  const names = entries.flatMap((entry) => {
+    if (entry.isFile() && /\.html?$/i.test(entry.name)) return [entry.name];
+    const index = path.join(pagesDir, entry.name, "index.html");
+    if (entry.isDirectory() && fs.existsSync(index)) return [entry.name + "/"];
+    return [];
+  });
+  res.json(names.sort());
+});
+
 app.get("/healthz", (req, res) => res.type("text/plain").send("ok"));
 
 app.get("/config.json", (req, res) => {
@@ -89,7 +107,7 @@ server.on("upgrade", (req, socket, head) => {
   }
 });
 
-const port = Number(process.env.PORT) || 8080;
+const port = Number(process.env.PORT) || 8383;
 server.listen(port, "0.0.0.0", () => {
   console.log(`Listening on port ${port}`);
   console.log(`Wisp id:   ${wispId}`);

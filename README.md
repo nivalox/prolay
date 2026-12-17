@@ -7,6 +7,15 @@ prolay (proxy + relay) is one Node service that serves:
 - A Wisp relay (WebSocket) that both engines use to fetch pages
 - Transports: libcurl and epoxy (switchable in the settings dialog)
 
+## prolayhtml
+
+Open http://localhost:8383/prolayhtml/ (or tap prolayhtml in the UI).
+
+- Put `.html` files, or folders with an `index.html`, in `public/prolayhtml/pages/`, then reload.
+- You can also pick a single HTML file in the browser to run it in a sandbox. Saved data and links to other files do not work there.
+- Saved pages share the site's origin and can read its settings, so only add files you trust.
+- Anyone with your tunnel or deploy URL can open saved pages.
+
 ## For AI agents
 
 See AGENTS.md for project layout, rules, and dependency notes.
@@ -16,7 +25,7 @@ See AGENTS.md for project layout, rules, and dependency notes.
     npm install
     npm start
 
-Open http://localhost:8080
+Open http://localhost:8383
 
 ## Deploy on Render
 
@@ -58,7 +67,7 @@ Quick tunnel (random URL, no Cloudflare account needed):
     sh scripts/termux.sh
 
 The script starts prolay, picks a random Wisp id, and runs
-`cloudflared tunnel --url http://localhost:8080`. It then prints a banner with the
+`cloudflared tunnel --url http://localhost:8383`. It then prints a banner with the
 tunnel URL, the URL id, the Wisp id, and the full `wss://` Wisp URL, and keeps
 showing live Wisp connection logs. The URL changes each run.
 
@@ -70,7 +79,7 @@ Stable URL (needs a free Cloudflare account and a domain on Cloudflare):
     cloudflared tunnel login
     cloudflared tunnel create prolay
     cloudflared tunnel route dns prolay prolay.yourdomain.com
-    cloudflared tunnel run --url http://localhost:8080 prolay
+    cloudflared tunnel run --url http://localhost:8383 prolay
 
 Run `node server.js` (with your `WISP_PATH` set) in another session first.
 

@@ -5,7 +5,7 @@
 set -e
 cd "$(dirname "$0")/.."
 
-PORT="${PORT:-8080}"
+PORT="${PORT:-8383}"
 export PORT
 
 # Random Wisp id per run unless you set WISP_PATH yourself.

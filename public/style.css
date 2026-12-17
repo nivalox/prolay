@@ -26,3 +26,5 @@ dialog { background: #1b1b1b; color: inherit; border: 1px solid #333; border-rad
 dialog label { display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px; font-size: 0.85rem; color: #aaa; }
 dialog .row { display: flex; gap: 8px; justify-content: flex-end; }
 dialog::backdrop { background: rgba(0, 0, 0, 0.6); }
+a.button { border: 1px solid #333; border-radius: 8px; padding: 8px 10px; color: inherit; text-decoration: none; }
+a.button:hover { border-color: #4c8bf5; }
